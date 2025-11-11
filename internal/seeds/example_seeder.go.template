@@ -1,0 +1,127 @@
+package seeds
+
+import (
+	"fmt"
+	"log"
+
+	"backend-go-chi/internal/models"
+	"gorm.io/gorm"
+)
+
+// ExampleSeeder adalah template untuk membuat seeder baru
+// Ganti "Example" dengan nama seeder yang sesuai
+type ExampleSeeder struct {
+	*BaseSeeder
+}
+
+// NewExampleSeeder creates a new example seeder
+func NewExampleSeeder(db *gorm.DB) *ExampleSeeder {
+	return &ExampleSeeder{
+		BaseSeeder: NewBaseSeeder(
+			db,
+			"ExampleSeeder",
+			"Template seeder - ganti dengan deskripsi yang sesuai",
+		),
+	}
+}
+
+// CanRun checks if seeder can run
+// Implementasikan logic untuk mengecek apakah seeder perlu dijalankan
+func (es *ExampleSeeder) CanRun() bool {
+	// Contoh: cek apakah data sudah ada
+	var count int64
+	err := es.DB.Model(&models.User{}).Where("role = ?", "example").Count(&count).Error
+	if err != nil {
+		log.Printf("Error checking example data: %v", err)
+		return false
+	}
+
+	// Return true jika belum ada data, false jika sudah ada
+	return count == 0
+}
+
+// Seed runs the actual seeding logic
+func (es *ExampleSeeder) Seed() error {
+	log.Printf("Running %s...", es.GetName())
+
+	// Implementasikan logic seeding di sini
+	// Contoh data yang akan di-seed
+	exampleData := []models.User{
+		{
+			Email:         "example@test.com",
+			Username:      "example_user",
+			Password:      "password123",
+			FirstName:     "Example",
+			LastName:      "User",
+			Role:          "example",
+			IsActive:      true,
+			EmailVerified: true,
+		},
+	}
+
+	// Loop untuk membuat data
+	for _, data := range exampleData {
+		// Cek apakah data sudah ada (optional, bisa dihandle di CanRun)
+		var existing models.User
+		err := es.DB.Where("email = ?", data.Email).First(&existing).Error
+
+		if err == gorm.ErrRecordNotFound {
+			// Data belum ada, buat baru
+			if err := es.DB.Create(&data).Error; err != nil {
+				return fmt.Errorf("failed to create example data %s: %v", data.Email, err)
+			}
+			log.Printf("✓ Created example data: %s", data.Email)
+		} else if err != nil {
+			return fmt.Errorf("error checking example data existence: %v", err)
+		} else {
+			log.Printf("- Example data already exists: %s", data.Email)
+		}
+	}
+
+	log.Printf("✓ %s completed successfully", es.GetName())
+	return nil
+}
+
+/*
+LANGKAH-LANGKAH MENGGUNAKAN TEMPLATE INI:
+
+1. Copy file ini dengan nama baru, contoh: product_seeder.go
+2. Ganti semua "Example" dengan nama yang sesuai, contoh: "Product"
+3. Ganti model yang digunakan sesuai kebutuhan
+4. Implementasikan logic CanRun() sesuai kondisi yang diinginkan
+5. Implementasikan logic Seed() dengan data yang akan dibuat
+6. Daftarkan seeder baru di manager.go:
+
+   func NewSeedManager(db *gorm.DB) *SeedManager {
+       // ...existing code...
+       sm.RegisterSeeder(NewProductSeeder(db)) // Tambahkan ini
+       return sm
+   }
+
+7. Update dokumentasi di printUsage() function di main.go
+8. Update dokumentasi di SEEDING_GUIDE.md
+9. Test seeder baru:
+   go run cmd/server/main.go seed list
+   go run cmd/server/main.go seed product
+
+BEST PRACTICES:
+
+1. Selalu gunakan CanRun() untuk mencegah duplikasi data
+2. Handle error dengan baik dan berikan pesan yang jelas
+3. Log progress seeding untuk debugging
+4. Gunakan data yang realistis dan berguna untuk testing
+5. Jangan hardcode password, gunakan hash
+6. Set timestamp yang masuk akal
+7. Dokumentasikan seeder dengan baik
+
+CONTOH PENGGUNAAN:
+
+// Basic seeder
+make seed-product
+
+// Force run (ignore conditions)
+go run cmd/server/main.go seed force product
+
+// Check what will be seeded
+go run cmd/server/main.go seed list
+*/

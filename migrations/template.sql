@@ -1,0 +1,57 @@
+-- Migration Template
+-- =================
+-- 
+-- This is a template for creating new migrations.
+-- Copy this file and rename it with the format: YYYYMMDDHHMMSS_description.sql
+-- 
+-- Example: 20240101120000_add_users_table.sql
+--
+-- For rollback support, create a corresponding rollback file:
+-- Example: 20240101120000_add_users_table_rollback.sql
+--
+-- Migration Guidelines:
+-- ====================
+-- 1. Always use transactions when possible
+-- 2. Include both UP and DOWN operations in comments
+-- 3. Test your migration on a copy of production data
+-- 4. Never modify existing migration files after they've been deployed
+-- 5. Use descriptive names for your migrations
+--
+-- SQL Guidelines:
+-- ==============
+-- 1. Use IF NOT EXISTS for CREATE statements
+-- 2. Use IF EXISTS for DROP statements
+-- 3. Always specify column types explicitly
+-- 4. Include proper indexes for performance
+-- 5. Add comments to complex operations
+
+-- UP Migration (what this migration does)
+-- ======================================
+-- Add your SQL statements here that will be executed when running migrate
+-- 
+-- Example:
+-- CREATE TABLE IF NOT EXISTS example_table (
+--     id SERIAL PRIMARY KEY,
+--     name VARCHAR(255) NOT NULL,
+--     email VARCHAR(255) UNIQUE NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+--
+-- CREATE INDEX IF NOT EXISTS idx_example_table_email ON example_table(email);
+--
+-- INSERT INTO example_table (name, email) VALUES 
+--     ('John Doe', 'john@example.com'),
+--     ('Jane Smith', 'jane@example.com');
+
+-- DOWN Migration (what this migration undoes)
+-- ==========================================
+-- Add your SQL statements here that will be executed when running rollback
+-- 
+-- Example:
+-- DROP INDEX IF EXISTS idx_example_table_email;
+-- DROP TABLE IF EXISTS example_table;
+
+-- Your migration SQL goes here:
+-- ============================
+

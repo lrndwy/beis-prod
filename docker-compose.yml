@@ -1,0 +1,126 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${APP_NAME:-backend-web-imigrasi}
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      # Application Configuration
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+      - PORT=8080
+      - JWT_SECRET=${JWT_SECRET}
+
+      # Database Configuration
+      - DATABASE_URL=${DATABASE_URL:-}
+      - DB_HOST=${DB_HOST:-postgres}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_NAME=${DB_NAME:-backend_web_imigrasi}
+      - DB_SSLMODE=${DB_SSLMODE:-disable}
+
+      # CORS Configuration
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+
+      # Cron Configuration
+      - CRON_RUN_ON_STARTUP=${CRON_RUN_ON_STARTUP:-true}
+
+      # External API Configuration (jika ada)
+      - APIFY_TOKEN=${APIFY_TOKEN:-}
+      - APIFY_API_TOKEN=${APIFY_API_TOKEN:-}
+      - FACEBOOK_ACCESS_TOKEN=${FACEBOOK_ACCESS_TOKEN:-}
+      - INSTAGRAM_ACCESS_TOKEN=${INSTAGRAM_ACCESS_TOKEN:-}
+      - TWITTER_ACCESS_TOKEN=${TWITTER_ACCESS_TOKEN:-}
+      - TIKTOK_ACCESS_TOKEN=${TIKTOK_ACCESS_TOKEN:-}
+
+      # Email Configuration
+      - EMAIL_ENABLED=${EMAIL_ENABLED:-true}
+      - EMAIL_HEALTH_CHECK_ENABLED=${EMAIL_HEALTH_CHECK_ENABLED:-true}
+      - EMAIL_ADMIN_EMAIL=${EMAIL_ADMIN_EMAIL:-satu.soetta@gmail.com}
+      - EMAIL_CREDENTIALS_PATH=${EMAIL_CREDENTIALS_PATH:-credentials.json}
+      - EMAIL_TOKEN_PATH=${EMAIL_TOKEN_PATH:-gmail/token.json}
+      - GMAIL_CREDENTIALS_JSON=${GMAIL_CREDENTIALS_JSON:-}
+      - GMAIL_TOKEN_JSON=${GMAIL_TOKEN_JSON:-}
+      - GMAIL_TOKEN_JSON_BASE64=${GMAIL_TOKEN_JSON_BASE64:-}
+
+      # Scraping Limits Configuration
+      - FACEBOOK_SCRAPING_LIMIT=${FACEBOOK_SCRAPING_LIMIT:-3}
+      - INSTAGRAM_SCRAPING_LIMIT=${INSTAGRAM_SCRAPING_LIMIT:-3}
+      - TWITTER_SCRAPING_LIMIT=${TWITTER_SCRAPING_LIMIT:-3}
+      - TIKTOK_SCRAPING_LIMIT=${TIKTOK_SCRAPING_LIMIT:-3}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/v2/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - app-network
+    labels:
+      # Traefik labels untuk reverse proxy (jika menggunakan Traefik)
+      - "traefik.enable=true"
+      - "traefik.http.routers.${APP_NAME:-backend-web-imigrasi}.rule=Host(`${DOMAIN:-localhost}`)"
+      - "traefik.http.routers.${APP_NAME:-backend-web-imigrasi}.entrypoints=web"
+      - "traefik.http.routers.${APP_NAME:-backend-web-imigrasi}.tls=true"
+      - "traefik.http.routers.${APP_NAME:-backend-web-imigrasi}.tls.certresolver=letsencrypt"
+      - "traefik.http.services.${APP_NAME:-backend-web-imigrasi}.loadbalancer.server.port=8080"
+      - "traefik.docker.network=app-network"
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: ${DB_NAME:-backend_web_imigrasi}_postgres
+    restart: unless-stopped
+    ports:
+      - "${DB_EXTERNAL_PORT:-5432}:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME:-backend_web_imigrasi}
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d backend_web_imigrasi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Redis untuk caching (opsional)
+  redis:
+    image: redis:7-alpine
+    container_name: ${APP_NAME:-backend-web-imigrasi}_redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    volumes:
+      - redis_data:/data
+    networks:
+      - app-network
+    command: redis-server --appendonly yes ${REDIS_PASSWORD:+--requirepass $REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,216 @@
+[
+  {
+    "tweet_id": "1963562933192978788",
+    "bookmarks": 0,
+    "created_at": "Thu Sep 04 11:20:59 +0000 2025",
+    "favorites": 0,
+    "text": "Sahabat Mido, berikut informasi tentang layanan esok hari.\n\nUntuk pengambilan paspor hari Sabtu 6 September 2025 dan layanan Unit Percepatan Pelayanan Paspor (UP3) di hari Sabtu dan Minggu 6-7 September tetap buka seperti biasa, terimakasih 🙏\n\n#imigrasi #paspor https://t.co/mhXPEj72JD",
+    "lang": "in",
+    "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+    "views": "103",
+    "quotes": 0,
+    "entities": {
+      "hashtags": [
+        {
+          "text": "imigrasi"
+        },
+        {
+          "text": "paspor"
+        }
+      ],
+      "symbols": [],
+      "timestamps": [],
+      "urls": [],
+      "user_mentions": []
+    },
+    "replies": 0,
+    "retweets": 0,
+    "conversation_id": "1963562933192978788",
+    "media": {
+      "photo": [
+        {
+          "media_url_https": "https://pbs.twimg.com/media/Gz_6DOeawAAR-aT.jpg",
+          "id": "1963562895889055744",
+          "sizes": {
+            "h": 1200,
+            "w": 960
+          }
+        },
+        {
+          "media_url_https": "https://pbs.twimg.com/media/Gz_6D4HaQAACZTa.jpg",
+          "id": "1963562907066843136",
+          "sizes": {
+            "h": 1200,
+            "w": 960
+          }
+        }
+      ]
+    },
+    "place": {
+      "country": "Indonesia",
+      "country_code": "ID",
+      "name": "Benda",
+      "full_name": "Benda, Indonesia",
+      "place_type": "city",
+      "more_data_url": "https://api.twitter.com/1.1/geo/id/c6609bd5bcaf250d.json"
+    },
+    "author": {
+      "rest_id": "1138718930",
+      "name": "Imigrasi Soekarno-Hatta ✈",
+      "screen_name": "imigrasi_soetta",
+      "avatar": "https://pbs.twimg.com/profile_images/1917099120059445248/E2bDEdk1_normal.jpg",
+      "blue_verified": false
+    }
+  },
+  {
+    "tweet_id": "1961322059080077699",
+    "bookmarks": 0,
+    "created_at": "Fri Aug 29 06:56:33 +0000 2025",
+    "favorites": 0,
+    "text": "Passanger Analysis Unit, sebagai unit yang berfungsi untuk mengidentifikasi dan menganalisa setiap penumpang yang melintas, Imigrasi selalu berkomitmen penuh untuk selalu menjaga perbatasan dan perlintasan.\n\n#paspor #imigrasi #imigration #visa #indonesia #soekarnohatta #passport https://t.co/4p6wtfD4g1",
+    "lang": "in",
+    "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+    "views": "153",
+    "quotes": 0,
+    "entities": {
+      "hashtags": [
+        {
+          "text": "paspor"
+        },
+        {
+          "text": "imigrasi"
+        },
+        {
+          "text": "imigration"
+        },
+        {
+          "text": "visa"
+        },
+        {
+          "text": "indonesia"
+        },
+        {
+          "text": "soekarnohatta"
+        },
+        {
+          "text": "passport"
+        }
+      ],
+      "symbols": [],
+      "timestamps": [],
+      "urls": [],
+      "user_mentions": []
+    },
+    "replies": 0,
+    "retweets": 0,
+    "conversation_id": "1961322059080077699",
+    "media": {
+      "video": [
+        {
+          "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1961321075100602368/img/EhkBqTZixAVaHHXI.jpg",
+          "variants": [
+            {
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/amplify_video/1961321075100602368/pl/qfRuM1Vyioyi_uAW.m3u8?tag=14"
+            },
+            {
+              "bitrate": 632000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1961321075100602368/vid/avc1/320x568/siFUGQ7zgsCP68-b.mp4?tag=14"
+            },
+            {
+              "bitrate": 950000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1961321075100602368/vid/avc1/480x852/UsNlFOyQiOvpaKIG.mp4?tag=14"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1961321075100602368/vid/avc1/720x1280/ZEqZmSna9Fa74TEr.mp4?tag=14"
+            }
+          ],
+          "aspect_ratio": [
+            9,
+            16
+          ],
+          "duration": 41238,
+          "original_info": {
+            "height": 1920,
+            "width": 1080,
+            "focus_rects": []
+          },
+          "id": "1961321075100602368"
+        }
+      ]
+    },
+    "place": {
+      "country": "Indonesia",
+      "country_code": "ID",
+      "name": "Benda",
+      "full_name": "Benda, Indonesia",
+      "place_type": "city",
+      "more_data_url": "https://api.twitter.com/1.1/geo/id/c6609bd5bcaf250d.json"
+    },
+    "author": {
+      "rest_id": "1138718930",
+      "name": "Imigrasi Soekarno-Hatta ✈",
+      "screen_name": "imigrasi_soetta",
+      "avatar": "https://pbs.twimg.com/profile_images/1917099120059445248/E2bDEdk1_normal.jpg",
+      "blue_verified": false
+    }
+  },
+  {
+    "tweet_id": "1960989497904021884",
+    "bookmarks": 0,
+    "created_at": "Thu Aug 28 08:55:04 +0000 2025",
+    "favorites": 1,
+    "text": "Imigrasi Soekarno-Hatta bagi-bagi hadiah di instagram lohh! Cek ig: imigrasi.soekarnohatta yuk!\n\nLink: https://t.co/cV8jr3wlGR https://t.co/z2daooq73W",
+    "lang": "in",
+    "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+    "views": "123",
+    "quotes": 0,
+    "entities": {
+      "hashtags": [],
+      "symbols": [],
+      "timestamps": [],
+      "urls": [
+        {
+          "display_url": "instagram.com/p/DN5IG5cE1KB/…",
+          "expanded_url": "https://www.instagram.com/p/DN5IG5cE1KB/?img_index=1",
+          "url": "https://t.co/cV8jr3wlGR"
+        }
+      ],
+      "user_mentions": []
+    },
+    "replies": 0,
+    "retweets": 0,
+    "conversation_id": "1960989497904021884",
+    "media": {
+      "photo": [
+        {
+          "media_url_https": "https://pbs.twimg.com/media/GzbVi70boAABb1h.jpg",
+          "id": "1960989483916304384",
+          "sizes": {
+            "h": 1200,
+            "w": 960
+          }
+        }
+      ]
+    },
+    "place": {
+      "country": "Indonesia",
+      "country_code": "ID",
+      "name": "Tanah Abang",
+      "full_name": "Tanah Abang, Indonesia",
+      "place_type": "city",
+      "more_data_url": "https://api.twitter.com/1.1/geo/id/019ffe0a3471b036.json"
+    },
+    "author": {
+      "rest_id": "1138718930",
+      "name": "Imigrasi Soekarno-Hatta ✈",
+      "screen_name": "imigrasi_soetta",
+      "avatar": "https://pbs.twimg.com/profile_images/1917099120059445248/E2bDEdk1_normal.jpg",
+      "blue_verified": false
+    }
+  }
+]
