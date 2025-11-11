@@ -1,0 +1,115 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backend-web-imigrasi-staging
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Application Configuration
+      - ENVIRONMENT=staging
+      - PORT=8080
+      - JWT_SECRET=staging-jwt-secret-change-this-in-production
+
+      # Database Configuration - HARDCODED untuk STAGING
+      - DATABASE_URL=postgresql://db_kanim_soetta:6Nkgne7jGHcqogSmjbH@postgres:5432/db_kanim_soetta?sslmode=disable
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=db_kanim_soetta
+      - DB_PASSWORD=6Nkgne7jGHcqogSmjbH
+      - DB_NAME=db_kanim_soetta
+      - DB_SSLMODE=disable
+
+      # CORS Configuration
+      - CORS_ORIGINS=*
+
+      # Cron Configuration
+      - CRON_RUN_ON_STARTUP=true
+
+      # Email Configuration
+      - EMAIL_ENABLED=true
+      - EMAIL_HEALTH_CHECK_ENABLED=true
+      - EMAIL_ADMIN_EMAIL=satu.soetta@gmail.com
+      - EMAIL_CREDENTIALS_PATH=credentials.json
+      - EMAIL_TOKEN_PATH=gmail/token.json
+      - GMAIL_CREDENTIALS_JSON=${GMAIL_CREDENTIALS_JSON:-}
+      - GMAIL_TOKEN_JSON=${GMAIL_TOKEN_JSON:-}
+      - GMAIL_TOKEN_JSON_BASE64=${GMAIL_TOKEN_JSON_BASE64:-}
+
+      # Scraping Limits Configuration
+      - FACEBOOK_SCRAPING_LIMIT=3
+      - INSTAGRAM_SCRAPING_LIMIT=3
+      - TWITTER_SCRAPING_LIMIT=3
+      - TIKTOK_SCRAPING_LIMIT=3
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/v2/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - app-network
+    volumes:
+      - gmail_token:/app/gmail
+
+  postgres:
+    image: postgres:10.5
+    container_name: postgres-staging
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: db_kanim_soetta
+      POSTGRES_PASSWORD: 6Nkgne7jGHcqogSmjbH
+      POSTGRES_DB: db_kanim_soetta
+      POSTGRES_INITDB_ARGS: --encoding=UTF-8 --lc-collate=C --lc-ctype=C
+    volumes:
+      - postgres_data_staging:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U db_kanim_soetta -d db_kanim_soetta"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Redis untuk caching (opsional)
+  redis:
+    image: redis:7-alpine
+    container_name: redis-staging
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data_staging:/data
+    networks:
+      - app-network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  postgres_data_staging:
+    driver: local
+  redis_data_staging:
+    driver: local
+  gmail_token:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge
+

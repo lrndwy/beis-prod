@@ -158,3 +158,12 @@ tramp
 # Local development certificates
 *.local.pem
 *.local.key
+
+# Gmail OAuth Credentials (SENSITIVE - DO NOT COMMIT!)
+credentials.json
+gmail/token.json
+gmail/*.json
+
+# Database backups
+backups/
+*.sql
